@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 The Ultimate Magical Good Night 🌙</title>
+    <style>
+        /* General Body Styling & Background */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to top, #000428 0%, #004e92 100%); /* Deep Blue Night Sky Gradient */
+            color: #ffffff;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+            perspective: 1000px; /* For 3D Tilt Effect */
+        }
+
+        /* --- PRE-LOADER / COVER EFFECT --- */
+        .cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e; /* Dark initial color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            transition: opacity 1.5s ease-out;
+            cursor: pointer;
+        }
+
+        .cover-text {
+            font-size: 3em;
+            color: #ffda6a;
+            animation: glowPulse 2s infinite alternate;
+            user-select: none;
+        }
+
+        /* Keyframe for Cover Text Glow */
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 5px #ffda6a, 0 0 15px #ffda6a; }
+            100% { text-shadow: 0 0 10px #ffda6a, 0 0 30px #ffda6a; }
+        }
+
+        /* --- MAIN CARD STYLING --- */
+        .card-container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d; /* Enable 3D transform for tilt */
+            transition: transform 0.5s ease-out; /* Smooth tilt transition */
+            opacity: 0; /* Initially hidden */
+        }
+
+        /* --- MOON ANIMATION --- */
+        .moon {
+            position: absolute;
+            top: -100px; /* Start position above the card */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: #f7f7ad;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #f7f7ad, 0 0 40px rgba(247, 247, 173, 0.5);
+            z-index: 15; /* Above card */
+            animation: moonDrop 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; /* Bouncy drop effect */
+            animation-delay: 1.5s; /* Wait for cover to disappear */
+            opacity: 0;
+        }
+
+        @keyframes moonDrop {
+            0% { top: -100px; opacity: 1; }
+            100% { top: -40px; opacity: 1; } /* Final resting place */
+        }
+
+        /* Card Text Styling */
+        h1 {
+            color: #ffda6a;
+            font-size: 2.8em;
+            margin: 50px 0 15px 0; /* Space for the dropping moon */
+            text-shadow: 0 0 15px rgba(255, 218, 106, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .good-night-text {
+            color: #b3e0ff;
+            font-size: 1.3em;
+            margin: 20px 0 30px 0;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .special-message {
+            color: #ff99cc;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 35px;
+            text-shadow: 0 0 10px rgba(255, 153, 204, 0.9);
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 20px 0;
+        }
+        
+        /* Star and Firefly styles from previous version (omitted for brevity, assume they are here) */
+        /* --- Floating Elements (Stars, Fireflies, Magical Circles) --- */
+        .star, .firefly, .magic-circle { position: absolute; z-index: 1; border-radius: 50%; }
+        /* Star Styling */
+        .star { width: 1px; height: 1px; background: #fff; box-shadow: 0 0 3px #fff; animation: twinkle 5s infinite ease-in-out both; }
+        @keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
+
+        /* Firefly Styling */
+        .firefly { width: 8px; height: 8px; background: #ffdb58; box-shadow: 0 0 10px 5px #ffdb58, 0 0 20px 10px rgba(255, 219, 88, 0.5); animation: fireflyMove 15s infinite ease-in-out both, fireflyGlow 2s infinite alternate ease-in-out; }
+        @keyframes fireflyMove { 0% { transform: translate(var(--x1), var(--y1)); opacity: 0; } 20% { opacity: 1; } 40% { transform: translate(var(--x2), var(--y2)); } 60% { transform: translate(var(--x3), var(--y3)); } 80% { transform: translate(var(--x4), var(--y4)); } 100% { transform: translate(var(--x5), var(--y5)); opacity: 0; } }
+        @keyframes fireflyGlow { 0% { box-shadow: 0 0 10px 5px #ffdb58; } 50% { box-shadow: 0 0 5px 2px #ffdb58; } 100% { box-shadow: 0 0 10px 5px #ffdb58; } }
+
+        /* Magic Circle Styling */
+        .magic-circle { background: radial-gradient(circle, rgba(173, 216, 230, 0.5) 0%, rgba(173, 216, 230, 0) 70%); animation: circleFloat 20s infinite ease-in-out both, circleFade 8s infinite alternate ease-in-out; }
+        @keyframes circleFloat { 0% { transform: translate(var(--cx1), var(--cy1)) scale(var(--s1)); } 50% { transform: translate(var(--cx2), var(--cy2)) scale(var(--s2)); } 100% { transform: translate(var(--cx3), var(--cy3)) scale(var(--s3)); } }
+        @keyframes circleFade { 0% { opacity: 0.8; } 50% { opacity: 0.2; } 100% { opacity: 0.8; } }
+
+        /* Initial Card Visibility after Cover removal */
+        .card-container.active {
+            opacity: 1;
+            transition: opacity 1s ease-in 1s, transform 0.5s ease-out; /* Fade in after 1s delay */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="star" style="top: 15%; left: 10%; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 8%; right: 12%; animation-delay: 1.2s;"></div>
+    <div class="star" style="bottom: 10%; left: 25%; animation-delay: 2s;"></div>
+    <div class="star" style="top: 30%; right: 30%; animation-delay: 3s;"></div>
+    
+    <div class="firefly" style="top: 20%; left: 15%; --x1: 50px; --y1: -30px; --x2: 100px; --y2: 50px; --x3: -20px; --y3: 80px; --x4: 30px; --y4: -60px; --x5: 0; --y5: 0; animation-delay: 0s;"></div>
+    <div class="firefly" style="top: 60%; right: 20%; --x1: -40px; --y1: 60px; --x2: -80px; --y2: -20px; --x3: 30px; --y3: -50px; --x4: -10px; --y4: 70px; --x5: 0; --y5: 0; animation-delay: 2s;"></div>
+    
+    <div class="magic-circle" style="width: 150px; height: 150px; top: -50px; left: -50px; --cx1: 0px; --cy1: 0px; --cx2: 100px; --cy2: 100px; --cx3: -20px; --cy3: 50px; --s1: 1; --s2: 1.2; --s3: 0.9; animation-delay: 0s;"></div>
+    <div class="magic-circle" style="width: 100px; height: 100px; bottom: -30px; right: -30px; --cx1: 0px; --cy1: 0px; --cx2: -80px; --cy2: -80px; --cx3: 30px; --cy3: -60px; --s1: 0.8; --s2: 1.1; --s3: 0.7; animation-delay: 4s;"></div>
+
+
+    <div class="cover" id="cardCover">
+        <span class="cover-text">Tap to Open This Magical Wish!</span>
+    </div>
+
+    <div class="moon" id="cardMoon"></div>
+
+    <div class="card-container" id="goodNightCard">
+        
+        <h1>For Bhagyashiri Ji</h1>
+        
+        <div class="good-night-text">
+            As the stars begin to sparkle and the night unfolds its mystery, I hope your evening is wrapped in the quiet magic you deserve. May your dreams be as bright as your smile.
+        </div>
+        
+        <div class="special-message">
+            You're not just my Good Night, you are the sweetest feeling my heart drifts off to.
+            Sleep well, my enchanting star. ❤️
+        </div>
+        
+        <div style="font-size: 1.2em; color: #add8e6; font-style: italic;">
+            Wishing you a truly magical night!
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('goodNightCard');
+        const cover = document.getElementById('cardCover');
+        const moon = document.getElementById('cardMoon');
+        
+        // --- 1. Tilt Effect (using JavaScript) ---
+        document.addEventListener('mousemove', (e) => {
+            if (card.classList.contains('active')) {
+                const rect = card.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const rotateX = (e.clientY - centerY) / 20; // Tilt max 15 degrees
+                const rotateY = (e.clientX - centerX) / -20;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }
+        });
+
+        // --- 2. Cover/Open Effect (using JavaScript) ---
+        cover.addEventListener('click', () => {
+            // Hide the cover smoothly
+            cover.style.opacity = '0';
+            setTimeout(() => {
+                cover.style.display = 'none';
+                card.classList.add('active'); // Activate card visibility
+                moon.style.opacity = '1'; // Start moon animation
+            }, 1500); // Matches the cover transition duration
+        });
+
+        // Add small reset effect when mouse leaves the card (optional)
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        });
+    </script>
+
+</body>
+</html>
